@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erickson Forum</title>
+<style>
+  :root{
+    --bg:#080a0f;
+    --panel:#111722;
+    --panel2:#151d2b;
+    --line:#243044;
+    --text:#e9eef8;
+    --muted:#8d99ad;
+    --accent:#ff3b3b;
+    --accent2:#3b82f6;
+    --ok:#22c55e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 20% -10%, rgba(255,59,59,.14), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(59,130,246,.12), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  button,input{font:inherit}
+  .container{width:min(1120px,100%);margin:0 auto;padding:0 14px}
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(8,10,15,.86);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{display:flex;align-items:center;gap:16px;min-height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+  .logo{
+    width:38px;height:38px;border-radius:12px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),#7f1d1d);
+    box-shadow:0 8px 24px rgba(255,59,59,.25);
+    font-size:20px;
+  }
+  .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:2px}
+  nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+  nav a{padding:9px 11px;border-radius:10px;color:#c7d0df;font-size:14px}
+  nav a:hover{background:var(--panel2);color:#fff}
+  nav a.login{border:1px solid var(--line);background:var(--panel)}
+  .burger{
+    display:none;margin-left:auto;background:var(--panel);color:var(--text);
+    border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;
+  }
+  .hero{
+    display:flex;justify-content:space-between;gap:18px;align-items:end;
+    padding:26px 0 18px;
+  }
+  .hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,42px);letter-spacing:-.8px}
+  .hero p{margin:0;color:var(--muted);max-width:620px;line-height:1.5}
+  .hero-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  input{
+    background:var(--panel);border:1px solid var(--line);color:var(--text);
+    border-radius:11px;padding:11px 12px;outline:none;min-width:210px;
+  }
+  input:focus{border-color:#3b4b66;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+  .btn{
+    border:1px solid var(--line);background:var(--panel);color:var(--text);
+    border-radius:11px;padding:11px 14px;cursor:pointer;font-weight:650;
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#c81e1e);border-color:transparent}
+  .btn.full{width:100%}
+  .layout{display:grid;grid-template-columns:1fr 310px;gap:14px;padding-bottom:26px}
+  .panel{
+    background:linear-gradient(180deg,var(--panel),#0f141e);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(0,0,0,.18);
+  }
+  .panel + .panel{margin-top:14px}
+  .panel-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 16px;border-bottom:1px solid var(--line);
+  }
+  .panel h2,.panel-head h2{margin:0;font-size:16px}
+  .muted{color:var(--muted);font-size:13px}
+  .category{
+    display:grid;grid-template-columns:46px 1fr 78px 78px 150px;
+    gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);
+  }
+  .category:last-child{border-bottom:0}
+  .category:hover{background:rgba(255,255,255,.025)}
+  .cat-icon{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:var(--panel2);border:1px solid var(--line);font-size:21px;
+  }
+  .cat-body h3{margin:0 0 3px;font-size:15px}
+  .cat-body p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.4}
+  .cat-stat{text-align:center}
+  .cat-stat b{display:block;font-size:14px}
+  .cat-stat span{color:var(--muted);font-size:11px}
+  .cat-last span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+  .cat-last b{display:block;font-size:12.5px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cat-last small{color:var(--muted);font-size:11px}
+  .topic{
+    display:flex;align-items:center;gap:10px;padding:12px 16px;
+    border-bottom:1px solid var(--line);
+  }
+  .topic:last-child{border-bottom:0}
+  .topic:hover{background:rgba(255,255,255,.025)}
+  .avatar{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#273449,#1a2433);border:1px solid var(--line);
+    font-weight:800;font-size:13px;flex:0 0 auto;
+  }
+  .topic-main{flex:1;min-width:0}
+  .topic-main b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topic-main small{color:var(--muted);font-size:11.5px}
+  .tag{
+    font-size:10px;padding:4px 7px;border-radius:999px;
+    background:rgba(255,59,59,.12);color:#ff8b8b;border:1px solid rgba(255,59,59,.25);
+    white-space:nowrap;
+  }
+  .topic-meta{text-align:right;color:var(--muted);font-size:11px;white-space:nowrap}
+  .topic-meta small{font-size:10px}
+  .sidebar .panel{padding:0}
+  .sidebar h2{padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+  .stats div{background:var(--panel);padding:14px 12px;text-align:center}
+  .stats b{display:block;font-size:18px}
+  .stats span{color:var(--muted);font-size:11px}
+  .rules{margin:0;padding:12px 16px 14px 36px;color:#c7d0df;font-size:13px;line-height:1.65}
+  .staff{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px}
+  .staff:last-child{border-bottom:0}
+  .staff small{color:var(--muted);margin-left:auto}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px rgba(34,197,94,.7)}
+  footer{border-top:1px solid var(--line);padding:20px 14px 34px;color:var(--muted);font-size:12px;text-align:center}
+  .modal{
+    position:fixed;inset:0;display:none;place-items:center;padding:18px;
+    background:rgba(0,0,0,.66);backdrop-filter:blur(6px);z-index:50;
+  }
+  .modal.show{display:grid}
+  .modal-card{
+    width:min(390px,100%);background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:20px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+  .modal-card h2{margin:0 0 4px}
+  .modal-card input{width:100%;margin-top:10px}
+  .modal-close{
+    position:absolute;right:12px;top:10px;background:transparent;border:0;color:var(--muted);
+    font-size:24px;cursor:pointer;
+  }
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .sidebar{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .sidebar .panel + .panel{margin-top:0}
+  }
+  @media (max-width:720px){
+    .burger{display:block}
+    nav{
+      display:none;position:absolute;left:14px;right:14px;top:66px;
+      flex-direction:column;align-items:stretch;background:var(--panel);
+      border:1px solid var(--line);border-radius:14px;padding:8px;
+      box-shadow:0 20px 50px rgba(0,0,0,.45);
+    }
+    nav.open{display:flex}
+    nav a{padding:12px}
+    .hero{flex-direction:column;align-items:stretch;padding-top:20px}
+    .hero-actions{justify-content:stretch}
+    .hero-actions input{flex:1;min-width:0}
+    .category{grid-template-columns:44px 1fr;padding:12px 14px}
+    .cat-stat,.cat-last{display:none}
+    .sidebar{grid-template-columns:1fr}
+    .topic-meta{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#">
+      <span class="logo">E</span>
+      <span>Erickson Forum<small>RolePlay Community</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <nav id="nav">
+      <a href="#categories">Форум</a>
+      <a href="#topics">Темы</a>
+      <a href="#rules">Правила</a>
+      <a href="#" class="login" id="loginBtn">Войти</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <h1>Erickson Forum</h1>
+      <p>Тёмный RP-форум: новости сервера, жалобы, предложения, гайды и общение участников.</p>
+    </div>
+    <div class="hero-actions">
+      <input id="search" placeholder="Поиск по форуму...">
+      <button class="btn primary" id="newTopic">Создать тему</button>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="main">
+      <section class="panel" id="categories">
+        <div class="panel-head">
+          <h2>Разделы форума</h2>
+          <span class="muted">6 разделов</span>
+        </div>
+
+        <div id="categoryList">
+          <article class="category" data-title="Новости сервера">
+            <div class="cat-icon">📢</div>
+            <div class="cat-body"><h3>Новости сервера</h3><p>Обновления, ивенты и важные объявления.</p></div>
+            <div class="cat-stat"><b>128</b><span>тем</span></div>
+            <div class="cat-stat"><b>2 431</b><span>сообщ.</span></div>
+            <div class="cat-last"><span>Последнее</span><b>Обновление 1.4</b><small>5 мин назад</small></div>
+          </article>
+
+          <article class="category" data-title="Жалобы на игроков">
+            <div class="cat-icon">⚖️</div>
+            <div class="cat-body"><h3>Жалобы на игроков</h3><p>Нарушения правил, доказательства и разбор ситуаций.</p></div>
+            <div class="cat-stat"><b>842</b><span>тем</span></div>
+            <div class="cat-stat"><b>7 190</b><span>сообщ.</span></div>
+            <div class="cat-last"><span>Последнее</span><b>Жалоба на Maksim</b><small>12 мин назад</small></div>
+          </article>
+
+          <article class="category" data-title="Предложения">
+            <div class="cat-icon">💡</div>
+            <div class="cat-body"><h3>Предложения</h3><p>Идеи по улучшению сервера и форума.</p></div>
+            <div class="cat-stat"><b>316</b><span>тем</span></div>
+            <div class="cat-stat"><b>1 884</b><span>сообщ.</span></div>
+            <div class="cat-last"><span>Последнее</span><b>Новая система домов</b><small>24 мин назад</small></div>
+          </article>
+
+          <article class="category" data-title="Гайды и обучение">
+            <div class="cat-icon">📚</div>
+            <div class="cat-body"><h3>Гайды и обучение</h3><p>Как играть, подавать жалобы и пользоваться форумом.</p></div>
+            <div class="cat-stat"><b>94</b><span>темы</span></div>
+            <div class="cat-stat"><b>612</b><span>сообщ.</span></div>
+            <div class="cat-last"><span>Последнее</span><b>Как подать жалобу?</b><small>1 ч назад</small></div>
+          </article>
+
+          <article class="category" data-title="Общение">
+            <div class="cat-icon">💬</div>
+            <div class="cat-body"><h3>Общение</h3><p>Свободные темы, знакомства и обсуждения.</p></div>
+            <div class="cat-stat"><b>1 204</b><span>темы</span></div>
+            <div class="cat-stat"><b>6 440</b><span>сообщ.</span></div>
+            <div class="cat-last"><span>Последнее</span><b>Кто на каком сервере?</b><small>2 ч назад</small></div>
+          </article>
+
+          <article class="category" data-title="Архив">
+            <div class="cat-icon">🗄️</div>
+            <div class="cat-body"><h3>Архив</h3><p>Закрытые и старые темы.</p></div>
+            <div class="cat-stat"><b>1 318</b><span>тем</span></div>
+            <div class="cat-stat"><b>187</b><span>сообщ.</span></div>
+            <div class="cat-last"><span>Последнее</span><b>Тема закрыта</b><small>вчера</small></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="topics">
+        <div class="panel-head">
+          <h2>Последние темы</h2>
+          <span class="muted">онлайн: <b id="online">0</b></span>
+        </div>
+
+        <div id="topicList">
+          <a class="topic" href="#">
+            <span class="avatar">A</span>
+            <span class="topic-main"><b>Как подать жалобу на игрока?</b><small>Гайды • Admin</small></span>
+            <span class="tag">Закреп</span>
+            <span class="topic-meta">12 ответов<br><small>3 мин</small></span>
+          </a>
+
+          <a class="topic" href="#">
+            <span class="avatar">M</span>
+            <span class="topic-main"><b>Жалоба на Maksim_Erickson</b><small>Жалобы • Nikita</small></span>
+            <span class="topic-meta">7 ответов<br><small>12 мин</small></span>
+          </a>
+
+          <a class="topic" href="#">
+            <span class="avatar">S</span>
+            <span class="topic-main"><b>Предложение: новая система домов</b><small>Предложения • Sasha</small></span>
+            <span class="topic-meta">21 ответ<br><small>24 мин</small></span>
+          </a>
+
+          <a class="topic" href="#">
+            <span class="avatar">E</span>
+            <span class="topic-main"><b>Обновление 1.4 — что нового?</b><small>Новости • Erickson</small></span>
+            <span class="tag">Новое</span>
+            <span class="topic-meta">34 ответа<br><small>1 ч</small></span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Статистика</h2>
+        <div class="stats">
+          <div><b>1 248</b><span>участников</span></div>
+          <div><b>3 902</b><span>темы</span></div>
+          <div><b>18 744</b><span>сообщения</span></div>
+          <div><b id="online2">0</b><span>онлайн</span></div>
+        </div>
+      </section>
+
+      <section class="panel" id="rules">
+        <h2>Правила</h2>
+        <ol class="rules">
+          <li>Уважай участников.</li>
+          <li>Не спамь и не флуди.</li>
+          <li>Пиши в подходящий раздел.</li>
+          <li>Не публикуй личные данные.</li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>Команда</h2>
+        <div class="staff"><span class="dot"></span> Erickson <small>Owner</small></div>
+        <div class="staff"><span class="dot"></span> Admin <small>Administrator</small></div>
+        <div class="staff"><span class="dot"></span> Moderator <small>Moderator</small></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  Erickson Forum © 2026 — демо-шаблон. Не является копией Black Russia.
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="modal-close" id="closeModal">×</button>
+    <h2>Вход</h2>
+    <p class="muted">Демо-форма. Без сервера.</p>
+    <input placeholder="Логин">
+    <input placeholder="Пароль" type="password">
+    <button class="btn primary full" style="margin-top:10px">Войти</button>
+  </div>
+</div>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+
+  const modal = document.getElementById('modal');
+  document.getElementById('loginBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    modal.classList.add('show');
+  });
+  document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('show'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
+
+  document.getElementById('newTopic').addEventListener('click', () => {
+    alert('Демо: создание темы появится после подключения сервера или localStorage.');
+  });
+
+  const search = document.getElementById('search');
+  search.addEventListener('input', () => {
+    const q = search.value.toLowerCase().trim();
+    document.querySelectorAll('.category').forEach(el => {
+      el.style.display = el.dataset.title.toLowerCase().includes(q) ? '' : 'none';
+    });
+    document.querySelectorAll('.topic').forEach(el => {
+      el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  function updateOnline(){
+    const n = 38 + Math.floor(Math.random() * 25);
+    document.getElementById('online').textContent = n;
+    document.getElementById('online2').textContent = n;
+  }
+  updateOnline();
+  setInterval(updateOnline, 8000);
+</script>
+</body>
+</html>
