@@ -46,7 +46,7 @@ body {
   position: sticky; top: 0; z-index: 50;
   display: flex; justify-content: space-between; align-items: center;
   padding: 16px 24px;
-  background: rgba(11, 14, 20, 0.8);
+  background: rgba(11, 14, 20, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -59,26 +59,32 @@ body {
   border: 1px solid rgba(251, 191, 36, 0.3);
   color: var(--gold); font-weight: 800; font-size: 16px;
   padding: 10px 16px; border-radius: 12px; display: flex; align-items: center; gap: 6px;
+  white-space: nowrap;
 }
 .btn-bonus {
   background: linear-gradient(135deg, #10b981, #059669);
   border: none; color: white; font-weight: 700; font-size: 14px;
   padding: 10px 18px; border-radius: 12px; cursor: pointer;
   transition: all 0.2s; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  white-space: nowrap;
 }
 .btn-bonus:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4); }
 .btn-bonus:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
-/* === НАВИГАЦИЯ === */
+/* === НАВИГАЦИЯ (Исправлен скролл на телефоне) === */
 .tabs {
   display: flex; gap: 8px; padding: 20px 24px 0;
   max-width: 1200px; margin: 0 auto;
+  overflow-x: auto; white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
 }
+.tabs::-webkit-scrollbar { display: none; } /* Chrome/Safari */
 .tab {
   background: transparent; border: none; color: var(--text-muted);
-  font-size: 16px; font-weight: 600; padding: 12px 24px; cursor: pointer;
+  font-size: 15px; font-weight: 600; padding: 12px 20px; cursor: pointer;
   border-radius: 12px 12px 0 0; transition: all 0.2s;
-  position: relative;
+  position: relative; flex-shrink: 0;
 }
 .tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
 .tab.active { color: white; background: var(--panel); }
@@ -106,14 +112,8 @@ h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
   padding: 30px 20px; text-align: center; cursor: pointer;
   transition: all 0.3s; position: relative; overflow: hidden;
 }
-.case-card::before {
-  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
-  opacity: 0; transition: opacity 0.3s;
-}
 .case-card:hover { transform: translateY(-5px); border-color: rgba(99, 102, 241, 0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-.case-card:hover::before { opacity: 1; }
-.case-img { width: 120px; height: auto; margin: 0 auto 16px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); transition: transform 0.3s; }
+.case-img { width: 120px; height: 120px; object-fit: contain; margin: 0 auto 16px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); transition: transform 0.3s; }
 .case-card:hover .case-img { transform: scale(1.1) rotate(5deg); }
 .case-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
 .case-price { color: var(--gold); font-weight: 800; font-size: 20px; margin-bottom: 20px; }
@@ -139,13 +139,12 @@ select:focus { border-color: var(--accent); }
 .btn-primary {
   background: var(--accent); color: white; border: none; border-radius: 10px;
   padding: 12px 24px; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.2s;
-  margin-left: auto;
+  width: 100%;
 }
 .btn-primary:hover { background: var(--accent-hover); }
 
 /* === АПГРЕЙД === */
 .upgrade-layout { display: grid; grid-template-columns: 1fr 300px 1fr; gap: 24px; align-items: start; }
-@media(max-width: 900px) { .upgrade-layout { grid-template-columns: 1fr; } }
 .upgrade-panel {
   background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
   min-height: 400px;
@@ -157,6 +156,7 @@ select:focus { border-color: var(--accent); }
   background: conic-gradient(var(--accent) 0%, rgba(255,255,255,0.1) 0%);
   display: flex; align-items: center; justify-content: center; position: relative;
   box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+  transition: background 0.3s;
 }
 .chance-circle::before {
   content: ''; position: absolute; inset: 8px; background: var(--bg); border-radius: 50%;
@@ -167,7 +167,7 @@ select:focus { border-color: var(--accent); }
   border-radius: 12px; padding: 16px 32px; font-weight: 800; font-size: 18px; cursor: pointer;
   transition: all 0.2s; box-shadow: 0 4px 20px rgba(234, 88, 12, 0.4); width: 100%;
 }
-.btn-upgrade:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(234, 88, 12, 0.6); }
+.btn-upgrade:hover { transform: scale(1.02); box-shadow: 0 8px 30px rgba(234, 88, 12, 0.6); }
 .btn-upgrade:disabled { opacity: 0.5; transform: none; cursor: not-allowed; box-shadow: none; background: #334155; }
 
 .inv-select-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; }
@@ -255,17 +255,37 @@ select:focus { border-color: var(--accent); }
   background: #1e293b; color: white; padding: 14px 24px; border-radius: 12px;
   font-weight: 600; font-size: 14px; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid var(--border);
+  text-align: center; width: max-content; max-width: 90vw;
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 .toast.error { border-color: #ef4444; background: #450a0a; }
 .toast.warn { border-color: #f59e0b; background: #451a03; }
-.empty { text-align: center; color: var(--text-muted); padding: 40px; font-size: 15px; }
+.empty { text-align: center; color: var(--text-muted); padding: 40px; font-size: 15px; width: 100%; }
 
 /* Скроллбар */
-::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* === МОБИЛЬНАЯ ВЕРСИЯ (Исправлен апгрейд) === */
+@media(max-width: 900px) {
+  .upgrade-layout { display: flex; flex-direction: column; gap: 16px; }
+  .upgrade-panel:first-child { order: 1; min-height: auto; }
+  .upgrade-panel:last-child { order: 2; min-height: auto; }
+  .upgrade-center { order: 3; margin-top: 0; background: var(--panel); padding: 20px; border-radius: 20px; border: 1px solid var(--border); width: 100%; }
+  .inv-select-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+  .target-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); max-height: 350px; }
+  .battle-view { grid-template-columns: 1fr !important; }
+}
+@media(max-width: 500px) {
+  .header { padding: 12px 16px; }
+  main { padding: 16px; }
+  .brand { font-size: 18px; }
+  .balance { padding: 8px 12px; font-size: 14px; }
+  .btn-bonus { padding: 8px 12px; font-size: 12px; }
+  .tab { padding: 10px 14px; font-size: 14px; }
+}
 </style>
 </head>
 <body>
@@ -311,26 +331,26 @@ select:focus { border-color: var(--accent); }
   <!-- АПГРЕЙД -->
   <section class="tab-content" id="tab-upgrade">
     <h2>Апгрейд скинов</h2>
-    <p class="sub">Выберите свой скин слева и цель справа. Шанс успеха зависит от разницы в цене.</p>
+    <p class="sub">Выберите свой скин и цель. Шанс успеха зависит от разницы в цене.</p>
     <div class="upgrade-layout">
       <!-- Мой скин -->
       <div class="upgrade-panel">
-        <div class="upgrade-title">Ваш скин</div>
+        <div class="upgrade-title">1. Ваш скин</div>
         <div class="inv-select-grid" id="upgradeMyItems"></div>
       </div>
-      
+
+      <!-- Цель -->
+      <div class="upgrade-panel">
+        <div class="upgrade-title">2. Целевые скины</div>
+        <div class="target-grid" id="upgradeTargets"></div>
+      </div>
+
       <!-- Кнопка и шанс -->
       <div class="upgrade-center">
         <div class="chance-circle" id="chanceCircle">
           <div class="chance-text" id="chanceText">0%</div>
         </div>
         <button class="btn-upgrade" id="btnDoUpgrade" disabled>Апгрейд</button>
-      </div>
-
-      <!-- Цель -->
-      <div class="upgrade-panel">
-        <div class="upgrade-title">Целевые скины</div>
-        <div class="target-grid" id="upgradeTargets"></div>
       </div>
     </div>
   </section>
@@ -362,6 +382,10 @@ const START_BALANCE = 1000;
 const BONUS_AMOUNT = 500;
 const BONUS_COOLDOWN = 60000;
 
+// Базовый URL для картинок (jsDelivr CDN, чтобы не блокировался в РФ)
+const CDN = 'https://cdn.jsdelivr.net/gh/ByMykel/CSGO-API@main/public/images/econ/default_generated/';
+const CASE_CDN = 'https://cdn.jsdelivr.net/gh/ByMykel/CSGO-API@main/public/images/cases/';
+
 const RARITIES = {
   common:    { name: 'Ширпотреб', color: '#b0c3d9' },
   uncommon:  { name: 'Промышленное', color: '#5e98d9' },
@@ -372,35 +396,34 @@ const RARITIES = {
   gold:      { name: '★ Нож/Перчатки', color: '#ffd700' }
 };
 
-// База скинов (используем официальные CDN картинки Steam)
 const ITEMS = [
-  { id: 'i1', name: 'P250 | Песок', price: 15, rarity: 'common', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_p250_cu_p250_sand_dune_light_large.png' },
-  { id: 'i2', name: 'Glock-18 | Пустыня', price: 20, rarity: 'common', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_glock_cu_glock18_sand_dune_light_large.png' },
-  { id: 'i3', name: 'MP9 | Шторм', price: 30, rarity: 'common', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_mp9_cu_mp9_storm_light_large.png' },
-  { id: 'i4', name: 'AK-47 | Синий ламинат', price: 50, rarity: 'uncommon', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_ak47_cu_ak47_blue_laminate_light_large.png' },
-  { id: 'i5', name: 'AWP | Гроза', price: 80, rarity: 'uncommon', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_awp_cu_awp_lightning_strike_light_large.png' },
-  { id: 'i6', name: 'USP-S | Кобальт', price: 120, rarity: 'rare', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_usp_silencer_cu_usp_cobalt_disruption_light_large.png' },
-  { id: 'i7', name: 'M4A4 | Гроза', price: 150, rarity: 'rare', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_m4a1_cu_m4a1_storm_light_large.png' },
-  { id: 'i8', name: 'AK-47 | Красная линия', price: 250, rarity: 'rare', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_ak47_cu_ak47_redline_light_large.png' },
-  { id: 'i9', name: 'AWP | Азимов', price: 400, rarity: 'epic', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_awp_cu_awp_asimov_light_large.png' },
-  { id: 'i10', name: 'M4A1-S | Ион', price: 500, rarity: 'epic', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_m4a1_silencer_cu_m4a1_s_ion_light_large.png' },
-  { id: 'i11', name: 'Desert Eagle | Кодекс', price: 700, rarity: 'epic', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_deagle_cu_deagle_code_red_light_large.png' },
-  { id: 'i12', name: 'AK-47 | Огненный змей', price: 1500, rarity: 'legendary', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_ak47_cu_ak47_fire_serpent_light_large.png' },
-  { id: 'i13', name: 'M4A4 | Зверь', price: 2000, rarity: 'legendary', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_m4a1_cu_m4a1_howl_light_large.png' },
-  { id: 'i14', name: 'AWP | Драконий', price: 2500, rarity: 'legendary', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_awp_cu_awp_dragon_lore_light_large.png' },
-  { id: 'i15', name: 'Керамбит | Градиент', price: 5000, rarity: 'gold', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_knife_karambit_cu_karambit_marble_fade_light_large.png' },
-  { id: 'i16', name: 'Штык-нож | Убийство', price: 6000, rarity: 'gold', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_knife_bayonet_cu_bayonet_slaughter_light_large.png' },
-  { id: 'i17', name: 'Перчатки | Кровавые', price: 8000, rarity: 'gold', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_gloves_studded_brokenfang_bloodhound_light_large.png' },
-  { id: 'i18', name: 'Керамбит | Градиент 100%', price: 12000, rarity: 'mythic', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_knife_karambit_cu_karambit_fade_light_large.png' },
-  { id: 'i19', name: 'AWP | Гунгнир', price: 15000, rarity: 'mythic', img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_awp_cu_awp_gungnir_light_large.png' }
+  { id: 'i1', name: 'P250 | Песок', price: 15, rarity: 'common', img: CDN + 'weapon_p250_cu_p250_sand_dune_light_large.png' },
+  { id: 'i2', name: 'Glock-18 | Пустыня', price: 20, rarity: 'common', img: CDN + 'weapon_glock_cu_glock18_sand_dune_light_large.png' },
+  { id: 'i3', name: 'MP9 | Шторм', price: 30, rarity: 'common', img: CDN + 'weapon_mp9_cu_mp9_storm_light_large.png' },
+  { id: 'i4', name: 'AK-47 | Синий ламинат', price: 50, rarity: 'uncommon', img: CDN + 'weapon_ak47_cu_ak47_blue_laminate_light_large.png' },
+  { id: 'i5', name: 'AWP | Гроза', price: 80, rarity: 'uncommon', img: CDN + 'weapon_awp_cu_awp_lightning_strike_light_large.png' },
+  { id: 'i6', name: 'USP-S | Кобальт', price: 120, rarity: 'rare', img: CDN + 'weapon_usp_silencer_cu_usp_cobalt_disruption_light_large.png' },
+  { id: 'i7', name: 'M4A4 | Гроза', price: 150, rarity: 'rare', img: CDN + 'weapon_m4a1_cu_m4a1_storm_light_large.png' },
+  { id: 'i8', name: 'AK-47 | Красная линия', price: 250, rarity: 'rare', img: CDN + 'weapon_ak47_cu_ak47_redline_light_large.png' },
+  { id: 'i9', name: 'AWP | Азимов', price: 400, rarity: 'epic', img: CDN + 'weapon_awp_cu_awp_asimov_light_large.png' },
+  { id: 'i10', name: 'M4A1-S | Ион', price: 500, rarity: 'epic', img: CDN + 'weapon_m4a1_silencer_cu_m4a1_s_ion_light_large.png' },
+  { id: 'i11', name: 'Desert Eagle | Кодекс', price: 700, rarity: 'epic', img: CDN + 'weapon_deagle_cu_deagle_code_red_light_large.png' },
+  { id: 'i12', name: 'AK-47 | Огненный змей', price: 1500, rarity: 'legendary', img: CDN + 'weapon_ak47_cu_ak47_fire_serpent_light_large.png' },
+  { id: 'i13', name: 'M4A4 | Зверь', price: 2000, rarity: 'legendary', img: CDN + 'weapon_m4a1_cu_m4a1_howl_light_large.png' },
+  { id: 'i14', name: 'AWP | Драконий', price: 2500, rarity: 'legendary', img: CDN + 'weapon_awp_cu_awp_dragon_lore_light_large.png' },
+  { id: 'i15', name: 'Керамбит | Градиент', price: 5000, rarity: 'gold', img: CDN + 'weapon_knife_karambit_cu_karambit_marble_fade_light_large.png' },
+  { id: 'i16', name: 'Штык-нож | Убийство', price: 6000, rarity: 'gold', img: CDN + 'weapon_knife_bayonet_cu_bayonet_slaughter_light_large.png' },
+  { id: 'i17', name: 'Перчатки | Кровавые', price: 8000, rarity: 'gold', img: CDN + 'weapon_gloves_studded_brokenfang_bloodhound_light_large.png' },
+  { id: 'i18', name: 'Керамбит | Градиент 100%', price: 12000, rarity: 'mythic', img: CDN + 'weapon_knife_karambit_cu_karambit_fade_light_large.png' },
+  { id: 'i19', name: 'AWP | Гунгнир', price: 15000, rarity: 'mythic', img: CDN + 'weapon_awp_cu_awp_gungnir_light_large.png' }
 ];
 const ITEM_MAP = Object.fromEntries(ITEMS.map(i => [i.id, i]));
 
 const CASES = [
-  { id: 'c1', name: 'Стартовый', price: 20, img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/case_community_1_light_large.png', loot: ['i1','i2','i3','i4','i5'] },
-  { id: 'c2', name: 'Премиум', price: 150, img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/case_community_2_light_large.png', loot: ['i4','i5','i6','i7','i8','i9'] },
-  { id: 'c3', name: 'Элитный', price: 500, img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/case_community_3_light_large.png', loot: ['i7','i8','i9','i10','i11','i12'] },
-  { id: 'c4', name: 'Легендарный', price: 2000, img: 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/cases/case_community_4_light_large.png', loot: ['i11','i12','i13','i14','i15','i16','i17','i18','i19'] }
+  { id: 'c1', name: 'Стартовый', price: 20, img: CASE_CDN + 'case_community_1_light_large.png', loot: ['i1','i2','i3','i4','i5'] },
+  { id: 'c2', name: 'Премиум', price: 150, img: CASE_CDN + 'case_community_2_light_large.png', loot: ['i4','i5','i6','i7','i8','i9'] },
+  { id: 'c3', name: 'Элитный', price: 500, img: CASE_CDN + 'case_community_3_light_large.png', loot: ['i7','i8','i9','i10','i11','i12'] },
+  { id: 'c4', name: 'Легендарный', price: 2000, img: CASE_CDN + 'case_community_4_light_large.png', loot: ['i11','i12','i13','i14','i15','i16','i17','i18','i19'] }
 ];
 const CASE_MAP = Object.fromEntries(CASES.map(c => [c.id, c]));
 
@@ -448,8 +471,9 @@ function createSkinCard(item, isSmall = false) {
   const el = document.createElement('div');
   el.className = 'skin-card';
   el.style.setProperty('--rarity-color', r.color);
+  // Добавил onerror на случай, если картинка вообще не загрузится
   el.innerHTML = `
-    <img src="${item.img}" class="skin-img" alt="${item.name}" onerror="this.style.display='none'">
+    <img src="${item.img}" class="skin-img" alt="${item.name}" onerror="this.style.opacity='0'">
     <div class="skin-name">${item.name}</div>
     <div class="skin-price">${fmt(item.price)} CC</div>
     <div class="skin-rarity"></div>
@@ -467,7 +491,7 @@ function renderCases() {
     const card = document.createElement('div');
     card.className = 'case-card';
     card.innerHTML = `
-      <img src="${c.img}" class="case-img" alt="${c.name}">
+      <img src="${c.img}" class="case-img" alt="${c.name}" onerror="this.style.opacity='0'">
       <div class="case-name">${c.name}</div>
       <div class="case-price">${fmt(c.price)} CC</div>
       <button class="btn-open" ${state.balance < c.price ? 'disabled' : ''}>Открыть</button>
@@ -492,7 +516,7 @@ function renderInventory() {
     el.style.setProperty('--rarity-color', r.color);
     el.innerHTML = `
       <span class="sell-hint">Продать</span>
-      <img src="${item.img}" class="skin-img" style="object-fit:contain;">
+      <img src="${item.img}" class="skin-img" style="object-fit:contain;" onerror="this.style.opacity='0'">
       <div class="skin-name">${item.name}</div>
       <div class="skin-price">${fmt(item.price)} CC</div>
     `;
@@ -613,7 +637,6 @@ function runBattle() {
   
   save(); renderBalance(); renderInventory(); renderHistory();
 
-  // Модалка батла
   let cols = '';
   players.forEach((p, i) => {
     cols += `
@@ -629,7 +652,7 @@ function runBattle() {
 
   openModal(`
     <h3 style="text-align:center; font-size:20px; margin-bottom:20px;">Батл — ${c.name}</h3>
-    <div style="display:grid; grid-template-columns: repeat(${count}, 1fr); gap:10px; margin-bottom:20px;">${cols}</div>
+    <div style="display:grid; grid-template-columns: repeat(${count}, 1fr); gap:10px; margin-bottom:20px; overflow-x:auto;">${cols}</div>
     <div id="battleResult" style="visibility:hidden;"></div>
   `);
 
@@ -693,7 +716,9 @@ function renderUpgradeMyItems() {
     if (upgradeState.myItemId === item.uid) el.classList.add('selected');
     el.onclick = () => {
       upgradeState.myItemId = item.uid;
+      upgradeState.targetItemId = null; // Сброс цели при смене предмета
       renderUpgradeMyItems();
+      renderUpgradeTargets(); // ВАЖНО: Обновляем список целей!
       updateChance();
     };
     grid.appendChild(el);
@@ -703,14 +728,20 @@ function renderUpgradeMyItems() {
 function renderUpgradeTargets() {
   const grid = document.getElementById('upgradeTargets');
   grid.innerHTML = '';
-  // Сортируем по цене и показываем те, что дороже текущего
-  const myItem = state.inventory.find(i => i.uid === upgradeState.myItemId);
-  const myPrice = myItem ? myItem.price : 0;
   
+  const myItem = state.inventory.find(i => i.uid === upgradeState.myItemId);
+  
+  // Если свой скин не выбран, показываем заглушку
+  if (!myItem) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1;">Сначала выберите свой скин</div>';
+    return;
+  }
+
+  const myPrice = myItem.price;
   const targets = ITEMS.filter(i => i.price > myPrice).sort((a,b) => a.price - b.price);
   
   if (!targets.length) {
-    grid.innerHTML = '<div class="empty" style="grid-column:1/-1;">Нет доступных целей (выберите скин слева)</div>';
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1;">Нет целей дороже этого скина</div>';
     return;
   }
 
@@ -718,7 +749,6 @@ function renderUpgradeTargets() {
     const el = createSkinCard(item);
     if (upgradeState.targetItemId === item.id) el.classList.add('selected');
     el.onclick = () => {
-      if (!myItem) return toast('Сначала выберите свой скин', 'warn');
       upgradeState.targetItemId = item.id;
       renderUpgradeTargets();
       updateChance();
@@ -757,22 +787,18 @@ function doUpgrade(myItem, targetItem, chance) {
   btn.disabled = true;
   btn.textContent = 'Крутим...';
 
-  // Удаляем предмет из инвентаря (списываем)
   state.inventory = state.inventory.filter(i => i.uid !== myItem.uid);
   save();
 
   setTimeout(() => {
     const roll = Math.random() * 100;
     if (roll <= chance) {
-      // Победа
       state.inventory.push({ ...targetItem, uid: uid(), time: Date.now() });
       toast(`УСПЕХ! Вы получили ${targetItem.name}`, '');
     } else {
-      // Поражение
       toast(`Неудача. Скин ${myItem.name} сгорел.`, 'error');
     }
     
-    // Сброс выбора
     upgradeState = { myItemId: null, targetItemId: null };
     
     save();
@@ -814,6 +840,7 @@ function sellItem(uid) {
   state.balance += item.price;
   save(); renderBalance(); renderInventory();
   toast(`Продано: ${item.name} (+${fmt(item.price)} CC)`);
+  initUpgrade(); // Обновляем апгрейд, если мы удалили скин
 }
 
 function sellAll() {
@@ -823,6 +850,7 @@ function sellAll() {
   state.inventory = [];
   save(); renderBalance(); renderInventory();
   toast(`Продано всё (+${fmt(total)} CC)`);
+  initUpgrade();
 }
 
 // ==========================================
@@ -831,7 +859,6 @@ function sellAll() {
 function init() {
   load();
   
-  // Вкладки
   document.querySelectorAll('.tab').forEach(tab => {
     tab.onclick = () => {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -842,7 +869,6 @@ function init() {
     };
   });
 
-  // Заполняем селект батлов
   const sel = document.getElementById('battleCase');
   CASES.forEach(c => {
     const opt = document.createElement('option');
@@ -851,13 +877,11 @@ function init() {
     sel.appendChild(opt);
   });
 
-  // Кнопки
   document.getElementById('bonusBtn').onclick = claimBonus;
   document.getElementById('createBattle').onclick = runBattle;
   document.getElementById('sellAll').onclick = sellAll;
   document.getElementById('modalClose').onclick = closeModal;
 
-  // Первичный рендер
   renderBalance();
   renderInventory();
   renderHistory();
